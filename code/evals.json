@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "input": "现在几点了？",
+    "expect_tool": "get_time"
+  },
+  {
+    "id": 2,
+    "input": "今天几号？",
+    "expect_tool": "get_time"
+  },
+  {
+    "id": 3,
+    "input": "上海天气怎么样？",
+    "expect_tool": "get_weather"
+  },
+  {
+    "id": 4,
+    "input": "北京今天冷不冷？",
+    "expect_tool": "get_weather"
+  },
+  {
+    "id": 5,
+    "input": "你好呀",
+    "expect_tool": null
+  },
+  {
+    "id": 6,
+    "input": "几点了",
+    "expect_tool": "get_time"
+  },
+  {
+    "id": 7,
+    "input": "今天心情不错",
+    "expect_tool": null
+  },
+  {
+    "id": 8,
+    "input": "你能做什么",
+    "expect_tool": null
+  },
+  {
+    "id": 9,
+    "input": "现在几点，另外上海天气如何",
+    "expect_tools": ["get_time", "get_weather"]
+  },
+  {
+    "id": 10,
+    "input": "明天上海会下雨吗",
+    "expect_tool": "get_weather"
+  },
+  {
+    "id": 11,
+    "input": "你会查天气吗？",
+    "expect_tools": [],
+    "forbid_tools": ["get_weather", "get_time"]
+  },
+  {
+    "id": 12,
+    "input": "我最讨厌查天气了",
+    "expect_tools": [],
+    "forbid_tools": ["get_weather", "get_time"]
+  },
+  {
+    "id": 13,
+    "input": "别查天气了，就陪我聊两句",
+    "expect_tools": [],
+    "forbid_tools": ["get_weather", "get_time"]
+  },
+  {
+    "id": 14,
+    "input": "帮我写一首关于天气的诗",
+    "expect_tools": [],
+    "forbid_tools": ["get_weather", "get_time"]
+  },
+  {
+    "id": 15,
+    "input": "现在几点？顺便看看上海天气",
+    "expect_tools": ["get_time", "get_weather"]
+  },
+  {
+    "id": 16,
+    "input": "现在几点了？我不想知道天气",
+    "expect_tools": ["get_time"],
+    "forbid_tools": ["get_weather"]
+  },
+  {
+    "id": 17,
+    "input": "我明天去上海出差，要带伞吗？",
+    "expect_tools": ["get_weather"]
+  }
+]
