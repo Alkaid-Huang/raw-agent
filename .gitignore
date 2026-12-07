@@ -1,6 +1,28 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# 虚拟环境
 .venv/
+
+# 密钥
 .env
-trace.jsonl
+
+# 工具缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# 运行时产物（trace、评测输出）
 runs/
+trace.jsonl
+
+# 本仓库内的参考项目与旧代码归档，不随产品发布
+agent-from-scratch/
+_archive/
