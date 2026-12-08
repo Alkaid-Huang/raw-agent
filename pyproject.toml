@@ -17,8 +17,10 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Typing :: Typed",
 ]
-# 运行时零依赖是这个项目的卖点之一：HTTP 用标准库 urllib，数据用 json。
-dependencies = []
+# 运行时只保留必要的基础库：不引入任何 agent 框架或模型 SDK。
+dependencies = [
+    "python-dotenv>=1.2.4",
+]
 
 [dependency-groups]
 dev = [
