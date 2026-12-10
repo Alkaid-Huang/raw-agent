@@ -36,9 +36,6 @@ jobs:
       - name: Type check (mypy)
         run: uv run mypy
 
-      - name: Type check (ty)
-        run: uv run ty check src
-
       - name: Tests
         run: uv run pytest --cov --cov-report=term-missing --cov-report=xml
 

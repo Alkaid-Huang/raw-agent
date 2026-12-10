@@ -1,3 +1,6 @@
+# 本文件按 AGENT.md（质量门）与 docs/ROADMAP.md（里程碑需要）重建，不继承上一个项目的配置。
+# 改动前先问：AGENT.md 的哪一条、或 ROADMAP 的哪一步要求它？
+
 [build-system]
 requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
@@ -5,7 +8,7 @@ build-backend = "hatchling.build"
 [project]
 name = "raw-agent"
 version = "0.1.0"
-description = "A from-scratch ReAct agent with evaluation and tracing"
+description = "从零手写的 ReAct agent，带可回放的 trace 与评测"
 requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -17,10 +20,10 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Typing :: Typed",
 ]
-# 运行时只保留必要的基础库：不引入任何 agent 框架或模型 SDK。
-dependencies = [
-    "python-dotenv>=1.2.4",
-]
+# 运行时依赖：M0–M2 一个都不需要。
+#   模型接入自写（标准库），CLI 用标准库；pydantic 由 M2 的「依赖准入」卡引入。
+#   引入规则见 ADR-001 判据第 2 条：必须由一张有权改本文件的卡落地，且同一次改动更新 uv.lock。
+dependencies = []
 
 [dependency-groups]
 dev = [
@@ -28,13 +31,13 @@ dev = [
     "pytest-cov>=6",
     "ruff",
     "mypy",
-    "ty",
 ]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/raw_agent"]
 
 # ---------------------------------------------------------------- ruff
+# AGENT.md 质量门：静态检查 + 格式。
 [tool.ruff]
 line-length = 100
 target-version = "py312"
@@ -51,11 +54,11 @@ select = [
     "SIM",  # simplify
     "C4",   # comprehensions
     "PTH",  # pathlib
-    "RUF",  # ruff-specific
+    "RUF",  # ruff 自有规则
 ]
 ignore = [
-    "E501",    # 行宽由 formatter 负责
-    "RUF001",  # 中文全角标点是有意为之，不是拼写错误
+    "E501",    # 行宽交给 formatter
+    "RUF001",  # 中文全角标点是有意为之
     "RUF002",
     "RUF003",
 ]
@@ -64,6 +67,7 @@ ignore = [
 known-first-party = ["raw_agent"]
 
 # ---------------------------------------------------------------- mypy
+# AGENT.md 质量门：类型检查。只留一个类型检查器——多一个预览期工具，就多一道会无故变红的门。
 [tool.mypy]
 python_version = "3.12"
 files = ["src", "tests"]
@@ -72,29 +76,26 @@ pretty = true
 show_error_codes = true
 warn_unreachable = true
 
-# ---------------------------------------------------------------- ty
-[tool.ty]
-# ty 目前处于预览期，先只做检查、不作门禁；稳定后再提到 CI 的阻塞项。
-# 检查范围由命令行显式给出（ty check src），不在这里配 src 布局开关。
-
-[tool.ty.environment]
-python-version = "3.12"
-
 # ---------------------------------------------------------------- pytest
+# AGENT.md：验收命令与 CI 一致，本地以 uv run pytest 起步。
+# ROADMAP：默认跑假 transport；真模型验证标 manual，需要 Key，默认排除。
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+minversion = "8.0"
 testpaths = ["tests"]
-addopts = "-q --strict-markers"
+pythonpath = ["src"]
+# 默认排除 manual；要跑真模型时显式加 -m manual（命令行参数覆盖 addopts）。
+addopts = "-q --strict-markers -m 'not manual'"
 markers = [
-    "e2e: 需要真实网络与 API Key，默认不跑",
+    "manual: 需要真实网络或 API Key（M1 起的真模型尖峰），默认不跑",
 ]
 
 # ---------------------------------------------------------------- coverage
+# AGENT.md 质量门：覆盖率。ROADMAP：v0.1 只守"不下降"，60 是基线，M4 建基线后再谈提升。
 [tool.coverage.run]
 source = ["raw_agent"]
 branch = true
 
 [tool.coverage.report]
 skip_empty = true
-# 起步阶段先设低阈值，随测试补齐逐步提高。
+show_missing = true
 fail_under = 60
