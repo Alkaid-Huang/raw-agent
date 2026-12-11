@@ -1,5 +1,4 @@
-# 本文件按 AGENT.md（质量门）与 docs/ROADMAP.md（里程碑需要）重建，不继承上一个项目的配置。
-# 改动前先问：AGENT.md 的哪一条、或 ROADMAP 的哪一步要求它？
+
 
 [build-system]
 requires = ["hatchling>=1.27"]
