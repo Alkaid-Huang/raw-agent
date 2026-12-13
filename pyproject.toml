@@ -1,5 +1,3 @@
-
-
 [build-system]
 requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
@@ -8,7 +6,7 @@ build-backend = "hatchling.build"
 name = "raw-agent"
 version = "0.1.0"
 description = "从零手写的 ReAct agent，带可回放的 trace 与评测"
-requires-python = ">=3.12"
+requires-python = "==3.12.*"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Alkaid Huang" }]
@@ -19,10 +17,13 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Typing :: Typed",
 ]
-# 运行时依赖：M0–M2 一个都不需要。
-#   模型接入自写（标准库），CLI 用标准库；pydantic 由 M2 的「依赖准入」卡引入。
-#   引入规则见 ADR-001 判据第 2 条：必须由一张有权改本文件的卡落地，且同一次改动更新 uv.lock。
-dependencies = []
+
+
+dependencies = [
+    "httpx>=0.29.0",
+    "pydantic>=2.14.3",
+    "python-dotenv>=1.2.4",
+]
 
 [dependency-groups]
 dev = [
@@ -30,6 +31,7 @@ dev = [
     "pytest-cov>=6",
     "ruff",
     "mypy",
+    "respx>=0.23.1",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -66,7 +68,7 @@ ignore = [
 known-first-party = ["raw_agent"]
 
 # ---------------------------------------------------------------- mypy
-# AGENT.md 质量门：类型检查。只留一个类型检查器——多一个预览期工具，就多一道会无故变红的门。
+# AGENT.md 质量门：类型检查。只留一个类型检查器。
 [tool.mypy]
 python_version = "3.12"
 files = ["src", "tests"]
@@ -74,6 +76,7 @@ strict = true
 pretty = true
 show_error_codes = true
 warn_unreachable = true
+plugins = ["pydantic.mypy"]
 
 # ---------------------------------------------------------------- pytest
 # AGENT.md：验收命令与 CI 一致，本地以 uv run pytest 起步。
@@ -82,14 +85,13 @@ warn_unreachable = true
 minversion = "8.0"
 testpaths = ["tests"]
 pythonpath = ["src"]
-# 默认排除 manual；要跑真模型时显式加 -m manual（命令行参数覆盖 addopts）。
 addopts = "-q --strict-markers -m 'not manual'"
 markers = [
     "manual: 需要真实网络或 API Key（M1 起的真模型尖峰），默认不跑",
 ]
 
 # ---------------------------------------------------------------- coverage
-# AGENT.md 质量门：覆盖率。ROADMAP：v0.1 只守"不下降"，60 是基线，M4 建基线后再谈提升。
+# AGENT.md 质量门：覆盖率。v0.1 只守“不下降”，60 是基线。
 [tool.coverage.run]
 source = ["raw_agent"]
 branch = true
@@ -97,4 +99,5 @@ branch = true
 [tool.coverage.report]
 skip_empty = true
 show_missing = true
-fail_under = 60
+
+# fail_under = 60

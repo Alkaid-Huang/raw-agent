@@ -24,5 +24,4 @@ runs/
 trace.jsonl
 
 # 本仓库内的参考项目与旧代码归档，不随产品发布
-agent-from-scratch/
 _archive/
